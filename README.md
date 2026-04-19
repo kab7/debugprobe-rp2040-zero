@@ -1,6 +1,11 @@
 # Debugprobe
 
-Firmware source for the Raspberry Pi Debug Probe SWD/UART accessory. Can also be run on a Raspberry Pi Pico or Pico 2.
+[![Release](https://img.shields.io/github/v/release/kab7/debugprobe-rp2040-zero)](https://github.com/kab7/debugprobe-rp2040-zero/releases)
+[![License](https://img.shields.io/github/license/kab7/debugprobe-rp2040-zero)](https://github.com/kab7/debugprobe-rp2040-zero/blob/main/LICENSE)
+
+Firmware source for the Raspberry Pi Debug Probe SWD/UART accessory, adapted for `RP2040-Zero` and still buildable for Raspberry Pi Pico and Pico 2.
+
+This repository is based on the original [raspberrypi/debugprobe](https://github.com/raspberrypi/debugprobe) project.
 
 [Raspberry Pi Debug Probe product page](https://www.raspberrypi.com/products/debug-probe/)
 
@@ -38,7 +43,7 @@ For the purpose of making changes or studying of the code, you may want to compi
 
 First, clone the repository:
 ```
-git clone https://github.com/raspberrypi/debugprobe
+git clone https://github.com/kab7/debugprobe-rp2040-zero
 cd debugprobe
 ```
 Initialize and update the submodules:
