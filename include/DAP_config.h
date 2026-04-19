@@ -506,6 +506,9 @@ __STATIC_INLINE void LED_CONNECTED_OUT (uint32_t bit) {
 #ifdef PROBE_DAP_CONNECTED_LED
   gpio_put(PROBE_DAP_CONNECTED_LED, bit);
 #endif
+#ifdef DEBUG_ON_ZERO
+  probe_rgb_set_dap_connected(bit);
+#endif
 }
 
 /** Debug Unit: Set status Target Running LED.
@@ -571,6 +574,9 @@ __STATIC_INLINE void DAP_SETUP (void) {
 #ifdef PROBE_DAP_RUNNING_LED
     gpio_init(PROBE_DAP_RUNNING_LED);
     gpio_set_dir(PROBE_DAP_RUNNING_LED, GPIO_OUT);
+#endif
+#ifdef DEBUG_ON_ZERO
+    probe_rgb_init();
 #endif
 }
 

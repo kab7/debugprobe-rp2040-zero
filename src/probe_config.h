@@ -65,8 +65,11 @@ do { \
 
 // TODO tie this up with PICO_BOARD defines in the main SDK
 
-#ifdef DEBUG_ON_PICO 
+#ifdef DEBUG_ON_PICO
 #include "board_pico_config.h"
+#elif defined(DEBUG_ON_ZERO)
+#include "board_rp2040_zero_config.h"
+#include "led.h"
 #else
 #include "board_debug_probe_config.h"
 #endif

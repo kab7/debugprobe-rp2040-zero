@@ -47,6 +47,10 @@
 #include "DAP.h"
 #include "hardware/structs/usb.h"
 
+#ifdef DEBUG_ON_ZERO
+#include "led.h"
+#endif
+
 // UART0 for debugprobe debug
 // UART1 for debugprobe to target device
 
@@ -122,6 +126,9 @@ void usb_thread(void *ptr)
             gpio_put(PROBE_USB_CONNECTED_LED, 1);
         else
             gpio_put(PROBE_USB_CONNECTED_LED, 0);
+#endif
+#ifdef DEBUG_ON_ZERO
+        probe_rgb_set_usb_ready(tud_ready());
 #endif
         // If suspended or disconnected, delay for 1ms (20 ticks)
         if (tud_suspended() || !tud_connected())

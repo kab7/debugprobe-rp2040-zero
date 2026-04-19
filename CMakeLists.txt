@@ -17,6 +17,7 @@ endif ()
 
 add_executable(debugprobe
         src/probe_config.c
+        src/led.c
         src/main.c
         src/usb_descriptors.c
         src/probe.c
@@ -46,6 +47,7 @@ target_compile_options(debugprobe PRIVATE -Wall)
 pico_generate_pio_header(debugprobe ${CMAKE_CURRENT_LIST_DIR}/src/probe.pio)
 pico_generate_pio_header(debugprobe ${CMAKE_CURRENT_LIST_DIR}/src/probe_oen.pio)
 pico_generate_pio_header(debugprobe ${CMAKE_CURRENT_LIST_DIR}/src/autobaud.pio)
+pico_generate_pio_header(debugprobe ${CMAKE_CURRENT_LIST_DIR}/src/ws2812.pio)
 
 target_include_directories(debugprobe PRIVATE src)
 
@@ -81,6 +83,17 @@ if (DEBUG_ON_PICO)
     else ()
         message(SEND_ERROR "Unsupported board ${PICO_BOARD}")
     endif ()
+endif ()
+
+option (DEBUG_ON_ZERO "Compile firmware for the RP2040-Zero instead of Debug Probe" OFF)
+if (DEBUG_ON_ZERO)
+    target_compile_definitions(debugprobe PRIVATE
+        DEBUG_ON_ZERO=1
+        PICO_XOSC_STARTUP_DELAY_MULTIPLIER=32
+    )
+    set_target_properties(debugprobe PROPERTIES
+        OUTPUT_NAME "debugprobe_on_rp2040_zero"
+    )
 endif ()
 
 

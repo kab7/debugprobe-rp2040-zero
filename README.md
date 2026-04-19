@@ -8,6 +8,26 @@ Firmware source for the Raspberry Pi Debug Probe SWD/UART accessory. Can also be
 
 [Raspberry Pi Pico 2 product page](https://www.raspberrypi.com/products/raspberry-pi-pico-2/)
 
+## RP2040-Zero Support
+
+This repository also contains a `DEBUG_ON_ZERO` configuration for the Waveshare-compatible `RP2040-Zero` boards.
+
+Current pinout for `RP2040-Zero`:
+
+- `GP8`  = UART TX
+- `GP9`  = UART RX
+- `GP10` = SWCLK
+- `GP11` = SWDIO
+- `GP16` = onboard `WS2812` status LED
+
+The onboard RGB LED replaces the discrete status LEDs used on the original Debug Probe hardware:
+
+- red = USB status
+- green = CMSIS-DAP connected
+- blue = UART RX activity
+
+Target reset is currently not connected on this board configuration.
+
 # Documentation
 
 Debug Probe documentation can be found at the [Raspberry Pi Microcontroller Documentation portal](https://www.raspberrypi.com/documentation/microcontrollers/debug-probe.html#about-the-debug-probe).
@@ -65,6 +85,23 @@ cmake -DDEBUG_ON_PICO=1 -DPICO_BOARD=pico2 ../
 ```
 This will build with the configuration for the Pico 2 and call the output program `debugprobe_on_pico2.uf2`.
 
+## Building for the RP2040-Zero
+
+If using an existing clone:
+- You must completely regenerate your build directory, or use a different one.
+- You must also sync and update submodules.
+
+```
+git submodule sync
+git submodule update --init --recursive
+mkdir build-rp2040-zero
+cd build-rp2040-zero
+cmake -DDEBUG_ON_ZERO=ON -DPICO_SDK_FETCH_FROM_GIT=ON ../
+cmake --build . -j4
+```
+
+This builds `debugprobe_on_rp2040_zero.uf2`.
+
 # AutoBaud
 
 Mode which automatically detects and sets the UART baud rate as data arrives.
@@ -76,4 +113,3 @@ To enable AutoBaud, configure the USB CDC port to the following custom baud rate
 > **Note:** Some Linux serial tools cannot set custom baud values. PuTTY on Windows and any terminal that supports arbitrary baud rates works.
 
 Changing the baud rate to any other value disables AutoBaud.
-

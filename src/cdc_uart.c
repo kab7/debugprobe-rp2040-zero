@@ -70,6 +70,9 @@ void cdc_uart_init(void) {
     gpio_init(PROBE_UART_RX_LED);
     gpio_set_dir(PROBE_UART_RX_LED, GPIO_OUT);
 #endif
+#ifdef DEBUG_ON_ZERO
+    probe_rgb_clear_uart_rx();
+#endif
 
 #ifdef PROBE_UART_HWFC
     /* HWFC implies that hardware flow control is implemented and the
@@ -117,6 +120,9 @@ bool cdc_task(void)
           gpio_put(PROBE_UART_RX_LED, 1);
           rx_led_debounce = debounce_ticks;
 #endif
+#ifdef DEBUG_ON_ZERO
+          probe_rgb_signal_uart_rx();
+#endif
           written = MIN(tud_cdc_write_available(), rx_len);
           if (rx_len > written)
               cdc_tx_oe++;
@@ -131,6 +137,9 @@ bool cdc_task(void)
             rx_led_debounce--;
           else
             gpio_put(PROBE_UART_RX_LED, 0);
+#endif
+#ifdef DEBUG_ON_ZERO
+          probe_rgb_tick();
 #endif
         }
 
@@ -304,6 +313,9 @@ void tud_cdc_line_state_cb(uint8_t itf, bool dtr, bool rts)
 #ifdef PROBE_UART_RX_LED
     gpio_put(PROBE_UART_RX_LED, 0);
     rx_led_debounce = 0;
+#endif
+#ifdef DEBUG_ON_ZERO
+    probe_rgb_clear_uart_rx();
 #endif
 #ifdef PROBE_UART_TX_LED
     gpio_put(PROBE_UART_TX_LED, 0);
